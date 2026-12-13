@@ -1,0 +1,119 @@
+Submission task for the vhb course "C++ Part 2"
+
+
+
+Please make sure that you upload your work on time here in the course.
+
+Requirements which are relevant for valuation purposes:
+
+Source code (upload as .txt)
+Please do not distribute the source code to multiple files!
+The ESA must be provided as an 
+individual performance (no team work, no AI tools)!
+Source code, which has been used from a web source,
+has to be mentioned as a comment!
+You're only allowed to use the libraries and functionalities,
+which are mentioned in the course materials!
+
+
+
+
+
+Initial situation:
+
+You are responsible for the repair orders of a bicycle workshop.
+Currently, all records are kept on paper. To improve the workflow, you need to create a program to manage customers and repair orders.
+
+Employees should be able to:
+
+Manage customers
+
+Handle repair orders
+
+The workshop has four repair bays. Each bay holds one bicycle at a time, so a repair bay cannot be assigned twice.
+Each customer can have only one open repair order at a time.
+
+The workshop offers four service packages:
+
+Inspection – €49.00
+
+Brake service – €35.00
+
+Gear adjustment – €29.00
+
+Wheel truing – €25.00
+
+When creating a repair order, the customer must provide:
+
+First name and last name
+
+Address (street, house number, postal code, city)
+
+Year of birth
+
+Phone number
+
+Unique customer number
+
+Customers without a valid customer number cannot place a repair order.
+
+Once the bicycle has been handed back to the customer, the order is closed, the repair bay becomes free again, and the corresponding record is removed from the linked list.
+
+All open repair orders must be saved in a file repairs.txt.
+
+If the file does not exist, it should be created.
+
+If it exists, it should be overwritten with the updated order data.
+
+When the program starts, it should read the file and populate the linked list with the existing orders.
+
+Task:
+
+
+Create a C++ program that fulfills the following requirements:
+
+Customer Management:
+
+Capture customer data via overloading the >> operator.
+
+Prevent duplicate customer numbers when adding a new customer.
+
+Display all customer data via overloading the << operator.
+
+Order Management:
+
+Create a repair order (assign a free repair bay and one service package)
+
+Hand back a bicycle (verify by first and last name or customer number)
+
+Display all open repair orders together with the total value of the open orders
+
+File Management:
+
+Store the repair orders in a linked list.
+
+Update the file repairs.txt whenever an order is created or closed.
+
+Create the program dynamically using pointers. Use exception handling (try, catch, throw) for invalid input, for example an unknown customer number, an occupied repair bay, or a file that cannot be opened. If necessary (modification, creation, and so on), corresponding messages are to be displayed.
+
+
+Use comments in the source code to document your program.
+
+
+
+
+Evaluation overview:
+
+For the submission task a maximum of 30 points can be achieved:
+
+      60% Syntax and semantics (correctness)
+
+      20% Documentation (comprehensibility)
+
+      10% Structuring (OO-principles)
+
+      10% Creativity and your own ideas!
+
+Good luck!
+
+Prof. Dr. Peter Faber
