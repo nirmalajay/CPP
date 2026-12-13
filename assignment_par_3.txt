@@ -1,0 +1,52 @@
+Preliminaries
+Note that the use of AI tools as well as communiyation with others for solving this task is prohibited.
+
+In the following, you may be working with multiple files, all zipped together in the archive task_part_3.zip:
+
+VectorTest.cpp is the main program that needs to be compiled to solve the task. It #includes Vector.hpp and tests whether the definitions in there seem correct.
+Vector.hpp contains declarations and definitions for a vector class. The Vector class should define a mathematical vector in R^n. However, this class is not implemented completely. Therefore, you will need to change that file to include all the necessary declarations and definitions. (As a quick start you may first check the combined file cpp-sh/all_in_one.cpp on a platform like https://cpp.sh.)
+CMakeLists.txt states how the assignment is compiled for the tool cmake. In order to make use of CMakefile.txt, you can call cmake ../ from within the task_part_3/build directory to get a working build file, e.g., in the Linux VM for this course; if you are using Code::Blocks with that VM, you may instead open task_part_3/CodeBlocksWorkspace/VectorExercise.cbp and possibly set the target to VectorExercise.
+You only need to change the Vector class declarations and definitions in Vector.hpp. This will count as your solution, and you should only upload this file once you are finished.
+
+Your solution has to work with the provided (and unchanged) CMakeLists.txt, VectorTest.cpp files. You can also call valgrind VectorExercise to debug any memory leaks on the Linux VM (possbly after installation using sudo apt install valgrind).
+
+When you are finished, upload your solution (named as Vector.hpp) to here.
+
+Vector Class
+Declare and implement a vector class in Vector.hpp. Your class has to pass the provided tests and it must not have any memory leaks.
+
+The project as-is will not compile correctly; Fix any compilation errors and report your fix in a 1-line comment appropriately.
+Your Vector class shall contain the function size(), which returns the size of the Vector, begin() and end(), which can be used to iterate over the data pointer.
+Implement all necessary details to satisfy the “rule of 5”.
+Implement the arithmetic operators: +, -, *, +=, -=, *=, which perform said operation elementwise. Answer in a 1-line comment: what do you as a programmer need to add in order to ensure that only vectors of the same size are used as operands (and why)?
+Implement the (in)equality operators == and != .
+Vector instances should be printable to std::ostream. In the output, the values should be separated by one ore more spaces/tabs.
+Vector instances should be readable from std::istream. The reader should at least support the output format as specified above. You should also check for errors (ideally, you can throw an instance of std::runtime_error [https://cplusplus.com/reference/stdexcept/runtime_error/] if something goes wrong).
+Implement the dot product using std::accumulate [https://cplusplus.com/reference/numeric/accumulate/].
+Compile and run your project.
+Preliminaries
+Note that the use of AI tools as well as communiyation with others for solving this task is prohibited.
+
+In the following, you may be working with multiple files, all zipped together in the archive task_part_3.zip:
+
+VectorTest.cpp is the main program that needs to be compiled to solve the task. It #includes Vector.hpp and tests whether the definitions in there seem correct.
+Vector.hpp contains declarations and definitions for a vector class. The Vector class should define a mathematical vector in R^n. However, this class is not implemented completely. Therefore, you will need to change that file to include all the necessary declarations and definitions. (As a quick start you may first check the combined file cpp-sh/all_in_one.cpp on a platform like https://cpp.sh.)
+CMakeLists.txt states how the assignment is compiled for the tool cmake. In order to make use of CMakefile.txt, you can call cmake ../ from within the task_part_3/build directory to get a working build file, e.g., in the Linux VM for this course; if you are using Code::Blocks with that VM, you may instead open task_part_3/CodeBlocksWorkspace/VectorExercise.cbp and possibly set the target to VectorExercise.
+You only need to change the Vector class declarations and definitions in Vector.hpp. This will count as your solution, and you should only upload this file once you are finished.
+
+Your solution has to work with the provided (and unchanged) CMakeLists.txt, VectorTest.cpp files. You can also call valgrind VectorExercise to debug any memory leaks on the Linux VM (possbly after installation using sudo apt install valgrind).
+
+When you are finished, upload your solution (named as Vector.hpp) to here.
+
+Vector Class
+Declare and implement a vector class in Vector.hpp. Your class has to pass the provided tests and it must not have any memory leaks.
+
+The project as-is will not compile correctly; Fix any compilation errors and report your fix in a 1-line comment appropriately.
+Your Vector class shall contain the function size(), which returns the size of the Vector, begin() and end(), which can be used to iterate over the data pointer.
+Implement all necessary details to satisfy the “rule of 5”.
+Implement the arithmetic operators: +, -, *, +=, -=, *=, which perform said operation elementwise. Answer in a 1-line comment: what do you as a programmer need to add in order to ensure that only vectors of the same size are used as operands (and why)?
+Implement the (in)equality operators == and != .
+Vector instances should be printable to std::ostream. In the output, the values should be separated by one ore more spaces/tabs.
+Vector instances should be readable from std::istream. The reader should at least support the output format as specified above. You should also check for errors (ideally, you can throw an instance of std::runtime_error [https://cplusplus.com/reference/stdexcept/runtime_error/] if something goes wrong).
+Implement the dot product using std::accumulate [https://cplusplus.com/reference/numeric/accumulate/].
+Compile and run your project.
