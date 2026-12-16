@@ -1,1 +1,91 @@
-Vector classes:
+C++ VECTOR PROJECT - QUICK STUDY NOTES
+======================================
+
+1. MATHEMATICAL VECTOR
+
+A vector is an ordered collection of numbers, e.g. [1, 2, 3].
+Addition: [1,2,3] + [4,5,6] = [5,7,9].
+Element-wise multiplication: [1,2,3] * [4,5,6] = [4,10,18].
+Dot product: 1*4 + 2*5 + 3*6 = 32 (one number).
+
+2. CLASS AND OBJECT
+
+A class is a blueprint combining data and functions.
+An object is an instance of a class: Vector<3> a;
+Each object has its own data.
+
+3. CUSTOM VECTOR VS std::vector
+
+Our Vector is a custom mathematical type with fixed size N.
+std::vector is a standard library container that can resize.
+The assignment uses an internal array: value_t data[N];
+
+4. TEMPLATES
+
+A template lets one class work with different sizes/types.
+template <std::size_t N, typename value_t = double>
+Vector<3> means three doubles; Vector<2, int> means two ints.
+'requires (N > 0) && std::is_arithmetic_v<value_t>' restricts
+N to positive sizes and the element type to arithmetic types.
+
+5. CONSTRUCTORS
+
+Constructors run automatically when objects are created.
+Vector() : data{} {} initializes all elements to zero.
+Vector(value_t x) should fill every element with x.
+Vector(const value_t* buffer) should copy N elements from a buffer.
+'explicit' prevents unwanted implicit conversions.
+
+6. INDEXING AND REFERENCES
+
+operator[](i) lets us use a[i] instead of a.data[i].
+value_t& operator[](size_t i) returns a modifiable element reference.
+const value_t& operator[](size_t i) const returns read-only access.
+A reference (&) is another name for an existing object/value.
+
+7. POINTERS AND ITERATORS
+
+A pointer stores an address: int* p = &x;
+*p reads or modifies the object at that address.
+For arrays, data points to the first element; data + N is one past
+its last element (do not dereference that end pointer).
+using iterator = value_t*;
+using const_iterator = const value_t*;
+begin() returns data; end() returns data + N.
+Const overloads return pointers to const elements.
+end() - begin() equals N.
+
+8. COPYING, MOVING, RULE OF FIVE
+
+Copy constructor: Vector b = a; creates a new independent object.
+Copy assignment: b = a; changes an existing object.
+
+Rule of Five: destructor, copy constructor, copy assignment,
+move constructor, move assignment.
+
+Our Vector stores a fixed array of numbers, not manually allocated
+memory, so compiler-generated special members are appropriate.
+They can be left implicit (Rule of Zero) or explicitly = default.
+A move of this array generally moves/copies its individual values,
+not ownership of a separate heap buffer.
+
+9. OPERATOR OVERLOADING
+
+Overloading defines what operators mean for custom objects.
+a + b returns a NEW vector, without changing a or b.
+a += b modifies a and returns Vector& (usually return *this).
+Likewise: -, -=, *, *=. Here * means element-wise multiplication.
+Implementing + using a copy followed by += avoids duplicated logic.
+== compares all corresponding elements; != is its opposite.
+Same-size operands are enforced by the Vector<N> type and
+operator parameters of the same Vector specialization.
+
+10. CONST CORRECTNESS
+
+const Vector<3> a cannot be modified.
+A trailing 'const' on a member function means it cannot modify the
+object through 'this'. A const reference avoids copying an argument
+and prevents modification through that reference.
+
+
+
